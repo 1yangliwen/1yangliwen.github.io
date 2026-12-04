@@ -71,6 +71,8 @@
       {% include icon.html name="arrow-up" %}
     </button>
 
+    <div class="toast" role="status" aria-live="polite"></div>
+
     <script>
       (function () {
         var root = document.documentElement;
@@ -166,6 +168,47 @@
             var open = btn.getAttribute('aria-expanded') === 'true';
             btn.setAttribute('aria-expanded', open ? 'false' : 'true');
             panel.classList.toggle('is-open', !open);
+          });
+        });
+
+        var toast = document.querySelector('.toast');
+        var toastTimer;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove('is-visible');
+          }, 2200);
+        }
+        function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise(function (res, rej) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy') ? res() : rej();
+            } catch (e) {
+              rej(e);
+            }
+            document.body.removeChild(ta);
+          });
+        }
+        document.querySelectorAll('[data-email]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var email = el.getAttribute('data-email');
+            copyText(email).then(
+              function () { showToast('Email copied: ' + email); },
+              function () { showToast(email); }
+            );
           });
         });
       })();

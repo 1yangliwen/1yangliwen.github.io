@@ -48,7 +48,7 @@ title: Home
               <span>{{ link.label }}</span>
             </a>
           {% elsif href contains 'mailto:' %}
-            <a class="{{ btn_class }}" href="{{ href }}">
+            <a class="{{ btn_class }}" href="{{ href }}" data-email="{{ href | remove: 'mailto:' }}">
               {% include icon.html name=icon_key %}
               <span>{{ link.label }}</span>
             </a>
@@ -291,10 +291,10 @@ title: Home
   <div>
     <p class="eyebrow">Contact</p>
     <h2>Open to research collaboration, talks, and student mentoring.</h2>
-    <p class="contact-email">{{ profile.email }}</p>
+    <button class="contact-email copy-email" type="button" data-email="{{ profile.email }}" title="Click to copy">{{ profile.email }}</button>
   </div>
   <div class="contact-links">
-    <a class="button" href="mailto:{{ profile.email }}">
+    <a class="button" href="mailto:{{ profile.email }}" data-email="{{ profile.email }}">
       {% include icon.html name="email" %}
       <span>Email me</span>
     </a>
@@ -308,7 +308,7 @@ title: Home
             <span>{{ link.label }}</span>
           </a>
         {% elsif href contains 'mailto:' %}
-          <a class="button ghost" href="{{ href }}">
+          <a class="button ghost" href="{{ href }}" data-email="{{ href | remove: 'mailto:' }}">
             {% include icon.html name=icon_key %}
             <span>{{ link.label }}</span>
           </a>
