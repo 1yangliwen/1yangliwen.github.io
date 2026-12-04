@@ -9,6 +9,7 @@ lang: en
 exclude:
   - README.md
   - Gemfile
+  - Gemfile.github-pages
   - Gemfile.lock
   - .gitignore
 markdown: kramdown

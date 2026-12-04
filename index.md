@@ -8,7 +8,7 @@ title: Home
   <div class="hero-avatar">
     <div class="avatar-ring">
       {% if profile.avatar and profile.avatar != "" %}
-        <img src="{{ profile.avatar | relative_url }}" alt="{{ profile.name }}">
+        <img src="{{ profile.avatar | relative_url }}" alt="{{ profile.name }}" fetchpriority="high" decoding="async">
       {% else %}
         <div class="avatar-fallback">{{ profile.name | slice: 0 }}</div>
       {% endif %}
@@ -290,7 +290,7 @@ title: Home
 <section id="contact" class="content-section contact-card reveal">
   <div>
     <p class="eyebrow">Contact</p>
-    <h2>Open to research collaboration, talks, and student mentoring.</h2>
+    <h2>Open to research collaboration and full-time opportunities in computer vision and robotics (Class of 2027).</h2>
     <button class="contact-email copy-email" type="button" data-email="{{ profile.email }}" title="Click to copy">{{ profile.email }}</button>
   </div>
   <div class="contact-links">
