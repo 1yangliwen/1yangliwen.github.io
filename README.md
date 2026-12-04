@@ -47,7 +47,16 @@
 - 想放头像：把头像图片放进 `assets/images/`，然后在 `_data/profile.yml` 里把 `avatar` 改成 `/assets/images/你的图片名.jpg`
 - 想放 CV：把 PDF 放进 `assets/docs/`，然后把链接改成对应路径
 - 想加更多页面：可以新建 `projects.md`、`teaching.md`、`blog.md`
-- 想改配色：主要看 `assets/css/style.css` 里的 `:root` 变量
+- 想改配色：主要看 `assets/css/style.css` 里的 `:root`（浅色）与 `[data-theme="dark"]`（深色）变量
+
+## 主题切换与图标说明
+
+- **浅色 / 深色模式**：页面右上角提供日/月切换按钮，首次访问会自动跟随系统偏好，并在本地记住用户的切换选择。
+- **内置 SVG 图标**（`_includes/icon.html`）：在 `_data/profile.yml` 的 `links` 或 `_data/publications.yml` 的论文 `links` 中填写对应标签名即可自动匹配图标，无需引入外部字体或图标库：
+  - 个人链接常用标签：`GitHub`、`Email` / `Mail`、`Scholar` / `Google Scholar`、`CV` / `Resume`、`LinkedIn`、`Twitter` / `X`
+  - 论文按钮常用标签：`Paper` / `PDF`、`Code`、`Project` / `Project Page`
+  - 未匹配的标签会自动使用通用链接图标
+- **添加链接**：在 `_data/profile.yml` 的 `links` 下新增 `- label: 标签名` 与 `url: 链接地址` 即可自动同时出现在 Hero 按钮区与页面底部的 Contact 区域。
 
 ## 本地预览
 

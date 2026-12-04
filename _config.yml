@@ -1,10 +1,16 @@
 title: Liwen Yang
+author: Liwen Yang
 email: liwenyang@whu.edu.cn
 description: Liwen Yang's academic homepage.
 baseurl: ""
 url: "https://1yangliwen.github.io"
 timezone: Asia/Shanghai
 lang: en
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .gitignore
 markdown: kramdown
 kramdown:
   input: GFM
