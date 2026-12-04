@@ -158,6 +158,16 @@
             el.classList.add('is-visible');
           });
         }
+
+        document.querySelectorAll('.abstract-btn').forEach(function (btn) {
+          var panel = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!panel) return;
+          btn.addEventListener('click', function () {
+            var open = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+            panel.classList.toggle('is-open', !open);
+          });
+        });
       })();
     </script>
   </body>

@@ -121,6 +121,7 @@ title: Home
   </div>
   <div class="stack">
     {% for paper in site.data.publications %}
+      {% assign paper_index = forloop.index %}
       <article class="publication-card">
         <div class="publication-layout{% unless paper.image and paper.image != '' %} no-image{% endunless %}">
           {% if paper.image and paper.image != "" %}
@@ -145,47 +146,56 @@ title: Home
             {% if paper.tldr %}
               <p class="publication-tldr">{{ paper.tldr }}</p>
             {% endif %}
-            {% if paper.abstract %}
-              <details class="abstract-toggle">
-                <summary>
-                  {% include icon.html name="chevron" %}
-                  <span>Abstract</span>
-                </summary>
-                <div class="publication-abstract">{{ paper.abstract | markdownify }}</div>
-              </details>
-            {% endif %}
-            {% if paper.links and paper.links.size > 0 %}
+            {% if paper.abstract or paper.links.size > 0 %}
               <div class="action-row">
-                {% for link in paper.links %}
-                  {% assign href = link.url %}
-                  {% assign link_text = link.label | default: link.name %}
-                  {% assign link_icon = link_text | downcase %}
-                  {% if href == "#" %}
-                    <span class="action-button is-disabled" title="Coming soon">
-                      {% include icon.html name=link_icon %}
-                      <span>{{ link_text }}</span>
-                    </span>
-                  {% elsif href contains '://' %}
-                    <a class="action-button" href="{{ href }}" target="_blank" rel="noopener noreferrer">
-                      {% include icon.html name=link_icon %}
-                      <span>{{ link_text }}</span>
-                    </a>
-                  {% elsif href contains 'mailto:' %}
-                    <a class="action-button" href="{{ href }}">
-                      {% include icon.html name=link_icon %}
-                      <span>{{ link_text }}</span>
-                    </a>
-                  {% else %}
-                    <a class="action-button" href="{{ href | relative_url }}">
-                      {% include icon.html name=link_icon %}
-                      <span>{{ link_text }}</span>
-                    </a>
-                  {% endif %}
-                {% endfor %}
+                {% if paper.abstract %}
+                  <button class="action-button abstract-btn" type="button" aria-expanded="false" aria-controls="abstract-{{ paper_index }}">
+                    {% include icon.html name="chevron" %}
+                    <span>Abstract</span>
+                  </button>
+                {% endif %}
+                {% if paper.links %}
+                  {% for link in paper.links %}
+                    {% assign href = link.url %}
+                    {% assign link_text = link.label | default: link.name %}
+                    {% assign link_icon = link_text | downcase %}
+                    {% if href == "#" %}
+                      <span class="action-button is-disabled" title="Coming soon">
+                        {% include icon.html name=link_icon %}
+                        <span>{{ link_text }}</span>
+                      </span>
+                    {% elsif href contains '://' %}
+                      <a class="action-button" href="{{ href }}" target="_blank" rel="noopener noreferrer">
+                        {% include icon.html name=link_icon %}
+                        <span>{{ link_text }}</span>
+                      </a>
+                    {% elsif href contains 'mailto:' %}
+                      <a class="action-button" href="{{ href }}">
+                        {% include icon.html name=link_icon %}
+                        <span>{{ link_text }}</span>
+                      </a>
+                    {% else %}
+                      <a class="action-button" href="{{ href | relative_url }}">
+                        {% include icon.html name=link_icon %}
+                        <span>{{ link_text }}</span>
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
               </div>
             {% endif %}
           </div>
         </div>
+        {% if paper.abstract %}
+          <div class="abstract-panel" id="abstract-{{ paper_index }}">
+            <div class="abstract-panel-inner">
+              <div class="abstract-content">
+                <p class="abstract-label">Abstract</p>
+                {{ paper.abstract | markdownify }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
       </article>
     {% endfor %}
   </div>

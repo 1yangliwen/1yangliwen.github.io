@@ -727,63 +727,74 @@ h3 {
   line-height: 1.7;
 }
 
-.abstract-toggle {
-  width: 100%;
-}
-
-.abstract-toggle summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.36rem 0.78rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface-strong);
-  color: var(--text);
-  font-size: 0.88rem;
-  font-weight: 600;
+.abstract-btn {
+  font-family: inherit;
   cursor: pointer;
-  list-style: none;
-  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
-.abstract-toggle summary:hover {
-  border-color: var(--accent-border);
+.abstract-btn .icon {
+  transition: transform 200ms ease;
+}
+
+.abstract-btn[aria-expanded="true"] {
   background: var(--accent-soft);
 }
 
-.abstract-toggle summary::-webkit-details-marker {
-  display: none;
-}
-
-.abstract-toggle summary .icon {
-  transition: transform 180ms ease;
-}
-
-.abstract-toggle[open] summary {
-  margin-bottom: 0.75rem;
-}
-
-.abstract-toggle[open] summary .icon {
+.abstract-btn[aria-expanded="true"] .icon {
   transform: rotate(90deg);
 }
 
-.publication-abstract {
-  padding: 0.95rem 1.1rem;
-  border-left: 3px solid var(--accent-border);
-  border-radius: 0 12px 12px 0;
-  background: var(--accent-soft);
-  color: var(--text);
-  font-size: 0.93rem;
-  line-height: 1.72;
+.abstract-panel {
+  display: grid;
+  grid-template-rows: 1fr;
 }
 
-.publication-abstract > * {
+.js .abstract-panel {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms ease;
+}
+
+.js .abstract-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.abstract-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.abstract-content {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.abstract-content p {
   margin: 0;
 }
 
-.publication-abstract > * + * {
-  margin-top: 0.75rem;
+.abstract-content p + p {
+  margin-top: 0.8rem;
+}
+
+.abstract-content strong {
+  color: var(--accent-strong);
+}
+
+.abstract-label {
+  margin-bottom: 0.5rem !important;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .action-row {
@@ -1102,6 +1113,10 @@ h3 {
 
   .publication-card {
     padding: 1.2rem;
+  }
+
+  .abstract-content {
+    padding: 1rem 1.1rem;
   }
 
   .action-button {
